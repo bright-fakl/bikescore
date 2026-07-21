@@ -1,0 +1,10 @@
+[city]
+name = "Aspen"
+slug = "aspen-colorado"
+country = "United States"
+region = "Colorado"
+fips = "0803620"
+
+[acquire]
+# Geofabrik region used by bna acquire
+geofabrik_region = "north-america/us/colorado"

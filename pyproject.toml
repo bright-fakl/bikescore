@@ -36,6 +36,7 @@ dev = [
     "ruff>=0.4",
     "pyright>=1.1",
     "pre-commit>=3.0",
+    "httpx>=0.27",  # starlette/fastapi TestClient transport (web route/smoke tests)
 ]
 docs = [
     "mkdocs>=1.6",
@@ -46,6 +47,11 @@ docs = [
 # pin a published version instead (index §2 / B1).
 [tool.uv.sources]
 bikescore = { path = "../bikescore", editable = true }
+
+# The full 13-group orchestration CLI (index §2 / §4-B5). The core library ships its
+# own minimal ``bikescore-score`` single-city CLI; this is the workspace/run/web shell.
+[project.scripts]
+bikescore = "bikescore_app.bna.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/bright-fakl/bikescore-app"
@@ -73,6 +79,15 @@ ignore = [
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# The web + CLI shell is a framework-driven port (FastAPI route handlers, Typer
+# commands); their signatures are declared by the framework, so full annotations
+# (ANN) add noise rather than safety. Type-checked surfaces (engine/, services/,
+# config, hashing) keep ANN enforced.
+"src/bikescore_app/bna/web/**" = ["ANN"]
+"src/bikescore_app/bna/cli/**" = ["ANN"]
+"tests/**" = ["ANN"]
 
 # ── Pyright ───────────────────────────────────────────────────────────────────
 [tool.pyright]

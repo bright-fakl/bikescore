@@ -1,0 +1,10 @@
+[city]
+name = "Washington"
+slug = "washington-district-of-columbia"
+country = "United States"
+region = "District of Columbia"
+fips = "1150000"
+
+[acquire]
+# Geofabrik region used by bna acquire
+geofabrik_region = "north-america/us/district-of-columbia"

@@ -20,10 +20,11 @@ from typing import TYPE_CHECKING, Any
 
 from bikescore_app.bna.config_resolver import effective_stage_params, resolve_config
 from bikescore_app.bna.dataset_store import create_dataset_schema
+from bikescore_app.bna.models import RunDataset
 from bikescore_app.bna.run_names import generate_run_name
 from bikescore_app.engine.dag import stage_map, topological_order
 from bikescore_app.engine.db import create_schema, get_connection
-from bikescore_app.engine.engine import PipelineEngine, RunResult
+from bikescore_app.engine.engine import PipelineEngine, RunPlanState, RunResult
 from bikescore_app.engine.models import RunManifest, RunStage
 
 if TYPE_CHECKING:
@@ -195,6 +196,47 @@ class RunService:
         return {"config_diff": config_diff, "stage_diff": stage_diff}
 
     # ── Mutations ─────────────────────────────────────────────────────────────
+
+    def get_run_datasets(self, run_id: str) -> list[RunDataset]:
+        """All ``run_datasets`` rows recorded for this run (dataset ⇄ source-name links)."""
+        create_dataset_schema(self.db_path)
+        conn = self._conn()
+        try:
+            rows = conn.execute(
+                "SELECT * FROM run_datasets WHERE run_id = ?", (run_id,)
+            ).fetchall()
+        finally:
+            conn.close()
+        return [RunDataset.from_db_row(dict(r)) for r in rows]
+
+    def get_dependents(self, run_id: str) -> list[RunManifest]:
+        """Return other runs that reuse a stage this run computed (content-addressed).
+
+        A run "depends on" ``run_id`` when it references, in its own stage matrix, a
+        ``stage_hash`` that ``run_id`` computed itself (``computed_here``). Newest first.
+        """
+        conn = self._conn()
+        try:
+            computed = [
+                r["stage_hash"]
+                for r in conn.execute(
+                    "SELECT stage_hash FROM run_stages WHERE run_id = ? AND computed_here = 1",
+                    (run_id,),
+                ).fetchall()
+            ]
+            if not computed:
+                return []
+            placeholders = ",".join("?" * len(computed))
+            rows = conn.execute(
+                f"""SELECT DISTINCT rm.* FROM run_manifests rm
+                    JOIN run_stages rs ON rm.run_id = rs.run_id
+                    WHERE rs.stage_hash IN ({placeholders}) AND rm.run_id != ?
+                    ORDER BY rm.created_at DESC""",
+                (*computed, run_id),
+            ).fetchall()
+        finally:
+            conn.close()
+        return [RunManifest.from_db_row(dict(r)) for r in rows]
 
     def stop_run(self, run_id: str) -> None:
         """Set status='failed', error_message='stopped by user'. Only valid if running."""
@@ -420,3 +462,93 @@ class RunService:
                 conn.close()
 
         return result
+
+    def prepare_run(
+        self,
+        city_slug: str,
+        *,
+        run_name: str | None = None,
+        from_stage: str | None = None,
+        to_stage: str | None = None,
+        scenarios: list[str] | None = None,
+        set_overrides: dict[str, str] | None = None,
+        dataset: str | None = None,
+        tags: list[str] | None = None,
+    ) -> tuple[str, RunPlanState]:
+        """Plan a run + write its manifest (status='running'); fast + synchronous.
+
+        The prepare/execute split lets the web return a ``run_id`` immediately and run the
+        compute stages in a background thread (Phase 28b). This is the run-prep chokepoint:
+        the effective config is resolved + gated via ``validate(runtime=True)`` before any
+        dataset resolution, so a bad config is rejected without a dataset (Phase 35i). The
+        ``run_datasets`` link is recorded here (the run row exists after prepare).
+        """
+        from bikescore_app.bna.city_config import load_active_dataset_id
+        from bikescore_app.bna.services.dataset_service import DatasetService
+
+        config, _ = resolve_config(
+            self.city_dir, run_scenarios=scenarios, run_set=set_overrides
+        )
+        _validate_config(config)
+
+        ds = DatasetService(self.city_dir)
+        active_dataset_id = dataset or load_active_dataset_id(self.city_dir)
+        dataset_paths = (
+            ds.resolve_dataset_paths(active_dataset_id) if active_dataset_id else {}
+        )
+
+        config_snapshot = {
+            "scenarios": scenarios,
+            "set": set_overrides,
+            "dataset": active_dataset_id,
+            "params": effective_stage_params(config, self._all_stage_names()),
+        }
+
+        if run_name is None:
+            create_schema(self.db_path)
+            conn = self._conn()
+            try:
+                run_name = generate_run_name(city_slug, conn)
+            finally:
+                conn.close()
+
+        run_id, state = self._engine().prepare_run(
+            config,
+            dataset_paths,
+            city_slug=city_slug,
+            run_name=run_name,
+            from_stage=from_stage,
+            to_stage=to_stage,
+            tags=tags,
+            config_snapshot=config_snapshot,
+        )
+
+        if active_dataset_id is not None:
+            create_dataset_schema(self.db_path)
+            conn = self._conn()
+            try:
+                conn.execute(
+                    """INSERT OR IGNORE INTO run_datasets (run_id, dataset_id, source_name)
+                       VALUES (?, ?, 'default')""",
+                    (run_id, active_dataset_id),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+        return run_id, state
+
+    def execute_run(
+        self,
+        run_id: str,
+        state: RunPlanState,
+        on_stage_start: Callable[[str], None] | None = None,
+        on_stage_complete: Callable[[str, dict], None] | None = None,
+    ) -> None:
+        """Execute a prepared run's compute stages. Safe to call from a background thread."""
+        self._engine().execute_run(
+            run_id,
+            state,
+            on_stage_start=on_stage_start,
+            on_stage_complete=on_stage_complete,
+        )

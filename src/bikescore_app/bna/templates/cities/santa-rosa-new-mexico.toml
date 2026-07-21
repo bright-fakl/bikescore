@@ -1,0 +1,10 @@
+[city]
+name = "Santa Rosa"
+slug = "santa-rosa-new-mexico"
+country = "United States"
+region = "New Mexico"
+fips = "3570670"
+
+[acquire]
+# Geofabrik region used by bna acquire
+geofabrik_region = "north-america/us/new-mexico"
