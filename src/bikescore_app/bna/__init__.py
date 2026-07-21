@@ -11,5 +11,32 @@ a domain-free substrate.
 """
 
 from bikescore_app.bna.algorithm import BIKESCORE, active_algorithm
+from bikescore_app.bna.config_resolver import (
+    effective_stage_params,
+    resolve_config,
+    serialize_complete_config,
+    sparse_config_diff,
+)
+from bikescore_app.bna.services import (
+    AcquireService,
+    DatasetService,
+    MaintenanceService,
+    RunService,
+    StageService,
+    ValidationService,
+)
 
-__all__ = ["BIKESCORE", "active_algorithm"]
+__all__ = [
+    "BIKESCORE",
+    "AcquireService",
+    "DatasetService",
+    "MaintenanceService",
+    "RunService",
+    "StageService",
+    "ValidationService",
+    "active_algorithm",
+    "effective_stage_params",
+    "resolve_config",
+    "serialize_complete_config",
+    "sparse_config_diff",
+]
