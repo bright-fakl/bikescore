@@ -17,6 +17,44 @@ hardwired assumption, and keeps this package extractable as ``bikescore-runner``
 it (``tests/test_import_guard.py``).
 """
 
+from bikescore_app.engine.dag import (
+    DAGCycleError,
+    DAGUnknownDependencyError,
+    ancestors,
+    build_dag,
+    descendants,
+    stage_map,
+    topological_order,
+)
+from bikescore_app.engine.engine import (
+    DuplicateRunNameError,
+    MissingDatasetInputError,
+    NoStagesComputeError,
+    PipelineEngine,
+    RunExecutionError,
+    RunPlanState,
+    RunResult,
+)
+from bikescore_app.engine.planner import StagePlan, UpstreamNotCachedError, plan_run
 from bikescore_app.engine.plugin import Algorithm
 
-__all__ = ["Algorithm"]
+__all__ = [
+    "Algorithm",
+    "DAGCycleError",
+    "DAGUnknownDependencyError",
+    "DuplicateRunNameError",
+    "MissingDatasetInputError",
+    "NoStagesComputeError",
+    "PipelineEngine",
+    "RunExecutionError",
+    "RunPlanState",
+    "RunResult",
+    "StagePlan",
+    "UpstreamNotCachedError",
+    "ancestors",
+    "build_dag",
+    "descendants",
+    "plan_run",
+    "stage_map",
+    "topological_order",
+]
