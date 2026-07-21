@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+site/
+
+# Env
+.env
+
+# Frontend build artefacts (React app lands in Phase 38k)
+node_modules/
+
+# Local workspaces / run stores created while developing against the app
+*.sqlite
+*.sqlite3

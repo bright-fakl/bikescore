@@ -1,0 +1,49 @@
+site_name: bikescore-app
+site_description: Orchestration for bikescore — workspace, content-addressed runs, dataset versioning, web UI, and the full CLI
+repo_url: https://github.com/bright-fakl/bikescore-app
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+    - scheme: slate
+      primary: indigo
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Concepts: concepts.md
+  - How it works:
+      - Content-addressed runs: how-it-works/runs.md
+  - Tutorials:
+      - Overview: tutorial/index.md
+      - Web UI walkthrough: tutorial/web-ui-walkthrough.md
+  - Reference:
+      - Project layout: reference/project-layout.md
+      - Caching & reuse: reference/caching.md
+      - Configuration: reference/config.md
+      - Service & web API: reference/api.md
+      - CLI: reference/cli.md
+      - Web UI: reference/web-ui.md
+  - Development:
+      - Frontend: development/frontend.md
+      - Web backend: development/web-backend.md
+      - Internal API: development/api.md
+      - Validation: development/validation.md
+      - Phase log: development/phases.md
+      - Retrospectives: development/retrospectives.md
+      - Contributing: development/contributing.md
