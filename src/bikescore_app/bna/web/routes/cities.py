@@ -23,12 +23,16 @@ async def get_status(request: Request) -> dict:
 
 
 def _parse_city_toml(project_dir: Path) -> dict:
-    from bikescore.config import load_toml
+    try:
+        import tomllib
+    except ImportError:
+        import tomli as tomllib  # type: ignore[no-redef]
     toml_path = project_dir / "city.toml"
     if not toml_path.exists():
         return {}
     try:
-        return load_toml(toml_path)
+        with open(toml_path, "rb") as f:
+            return tomllib.load(f)
     except Exception:
         return {}
 

@@ -415,6 +415,25 @@ def _geojson_signature(city_dir: Path, run_id: str, target) -> str:
     return f"{target.name}|" + "|".join(parts)
 
 
+def _json_safe_properties(gdf):
+    """Coerce non-JSON-native property cells so ``GeoDataFrame.to_json`` succeeds.
+
+    Parquet list columns (e.g. destination ``blockid20``) round-trip into pandas as
+    numpy ``ndarray`` cells, which ``json.dumps`` cannot serialize. Convert ndarray
+    cells in the (non-geometry) object columns to plain lists in place."""
+    import numpy as np
+
+    geom_col = gdf.geometry.name
+    for col in gdf.columns:
+        if col == geom_col or gdf[col].dtype != object:
+            continue
+        if gdf[col].map(lambda v: isinstance(v, np.ndarray)).any():
+            gdf[col] = gdf[col].map(
+                lambda v: v.tolist() if isinstance(v, np.ndarray) else v
+            )
+    return gdf
+
+
 def _target_result_to_featurecollection(result, target) -> dict:
     """Reproject to WGS84 and serialize a build() result to a GeoJSON
     FeatureCollection dict. Fan-out results (a dict of GeoDataFrames, e.g.
@@ -436,11 +455,11 @@ def _target_result_to_featurecollection(result, target) -> dict:
         if not frames:
             return {"type": "FeatureCollection", "features": []}
         merged = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs="EPSG:4326")
-        return json.loads(merged.to_json())
+        return json.loads(_json_safe_properties(merged).to_json())
 
     if result is None or len(result) == 0:
         return {"type": "FeatureCollection", "features": []}
-    return json.loads(_to_wgs84(result).to_json())
+    return json.loads(_json_safe_properties(_to_wgs84(result).copy()).to_json())
 
 
 @router.get("/cities/{slug}/runs/{run_id}/geojson/{layer}")
