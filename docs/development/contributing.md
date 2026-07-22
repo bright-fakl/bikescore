@@ -1,6 +1,6 @@
 # Contributing
 
-`bikescore-app` is the orchestration half of the two-repo split; the scoring algorithm lives
+`bikescore` is the orchestration half of the two-repo split; the scoring algorithm lives
 in [`bikescore`](https://github.com/bright-fakl/bikescore). Contributions here concern the run
 store, workspace, services, web UI, and CLI — **not** the algorithm.
 
@@ -20,7 +20,7 @@ per workspace.
 ## The two boundaries to respect
 
 1. **Cross-repo:** the app may import `bikescore`; the core must never import
-   `bikescore_app`.
+   `bikescore`.
 2. **Intra-app:** `engine/` is a domain-free substrate and must not import `bna/`.
 
 Both are enforced by `tests/test_import_guard.py`. Editors and any UI code must read

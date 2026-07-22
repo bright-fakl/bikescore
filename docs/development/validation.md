@@ -1,26 +1,26 @@
 # Validation
 
 There is **one** comparison implementation — in the core `bikescore` library — and two
-entry points onto it. `bikescore-app` does not re-implement parity; its
+entry points onto it. `bikescore` does not re-implement parity; its
 `ValidationService` is a thin *workspace wrapper* that resolves a stored run's stage
 output directories and hands them to the core comparators, so the app and the core
 validate through identical code.
 
 ```
 core test harness ──┐
-                    ├──▶  bikescore.parity.validate_result / compare_stage
-app ValidationService ┘        └── bikescore.validation.compare_dataframes
+                    ├──▶  bikescore_bna.parity.validate_result / compare_stage
+app ValidationService ┘        └── bikescore_bna.validation.compare_dataframes
 ```
 
 ## What the service adds
 
-`bikescore.parity.validate_result(result, reference_dir, …)` takes a core `ScoreResult`
+`bikescore_bna.parity.validate_result(result, reference_dir, …)` takes a core `ScoreResult`
 (a `{stage: output_dir}` map) and a reference directory laid out as
 `<reference_dir>/<stage>/<file>.parquet`. The app's only job is *workspace resolution*:
 turn a stored `run_id` into that `{stage: output_dir}` map.
 
 ```python
-from bikescore_app.bna.services import ValidationService
+from bikescore.bna.services import ValidationService
 
 svc = ValidationService(city_dir)
 reports = svc.validate_run(

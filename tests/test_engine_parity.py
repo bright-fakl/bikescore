@@ -5,7 +5,7 @@ The engine (run store + hashing + DAG reuse) wraps the same core ``run_stage`` p
 byte-for-byte on the frozen bna-core Aspen oracle that Part A validated. This drives the
 whole ``parse -> … -> neighborhood`` pipeline through the *app* path (SQLite recording,
 content-addressed output dirs) and compares every stage output to
-``../bikescore/tests/oracle/aspen/<stage>/`` with the shared ``bikescore.parity`` harness
+``../bikescore-bna/tests/oracle/aspen/<stage>/`` with the shared ``bikescore_bna.parity`` harness
 — the same one backing the core parity test — within ``KNOWN_DEVIATIONS``.
 
 The Aspen **inputs** and the **oracle** both live outside this repo (frozen bna-core
@@ -19,18 +19,18 @@ import os
 from pathlib import Path
 
 import pytest
-from bikescore import ScoreResult, discover_inputs
-from bikescore.deviations import KNOWN_DEVIATIONS
-from bikescore.parity import STAGE_FILES, _discover_dest_cases, compare_stage
+from bikescore_bna import ScoreResult, discover_inputs
+from bikescore_bna.deviations import KNOWN_DEVIATIONS
+from bikescore_bna.parity import STAGE_FILES, _discover_dest_cases, compare_stage
 
-from bikescore_app.bna import BIKESCORE
-from bikescore_app.engine import PipelineEngine
+from bikescore.bna import BIKESCORE
+from bikescore.engine import PipelineEngine
 
 _DEFAULT_DATASETS = Path(
     "/home/fabian/Projects/RideScore/BNA/bna-core-projects/aspen-colorado/datasets"
 )
 _DEFAULT_ORACLE = Path(
-    "/home/fabian/Projects/RideScore/BNA/bikescore/tests/oracle/aspen"
+    "/home/fabian/Projects/RideScore/BNA/bikescore-bna/tests/oracle/aspen"
 )
 
 

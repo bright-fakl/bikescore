@@ -2,8 +2,8 @@
 
 Two guards, both load-bearing:
 
-1. **Cross-repo (app -> core, one-way).** The app *may* import ``bikescore``; the
-   scoring core must *never* import ``bikescore_app``. The core-side guard already lives
+1. **Cross-repo (app -> core, one-way).** The app *may* import ``bikescore_bna``; the
+   scoring core must *never* import ``bikescore``. The core-side guard already lives
    in the core repo; this asserts the same direction from the app side by statically
    scanning the installed core's source for any app import.
 
@@ -24,7 +24,7 @@ from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _SRC = _REPO_ROOT / "src"
-_ENGINE = _SRC / "bikescore_app" / "engine"
+_ENGINE = _SRC / "bikescore" / "engine"
 
 
 def _python_files(root: Path) -> list[Path]:
@@ -45,8 +45,8 @@ def _imports(path: Path) -> list[str]:
 
 
 def _core_src_root() -> Path | None:
-    """Locate the installed ``bikescore`` package source, if importable."""
-    spec = importlib.util.find_spec("bikescore")
+    """Locate the installed ``bikescore_bna`` package source, if importable."""
+    spec = importlib.util.find_spec("bikescore_bna")
     if spec is None or spec.origin is None:
         return None
     return Path(spec.origin).resolve().parent
@@ -59,19 +59,19 @@ def test_engine_never_imports_bna() -> None:
         hits = [
             name
             for name in _imports(path)
-            if name == "bikescore_app.bna" or name.startswith("bikescore_app.bna.")
+            if name == "bikescore.bna" or name.startswith("bikescore.bna.")
         ]
         if hits:
             violations[str(path.relative_to(_REPO_ROOT))] = hits
     assert not violations, (
-        "bikescore_app.engine (domain-free substrate) must not import "
-        f"bikescore_app.bna (BNA shell); found: {violations}"
+        "bikescore.engine (domain-free substrate) must not import "
+        f"bikescore.bna (BNA shell); found: {violations}"
     )
 
 
 def test_app_imports_core() -> None:
     """The app depends on the core: the public contract surface must be importable."""
-    from bikescore import PIPELINE, InputProvider, StageSpec, build_config  # noqa: F401
+    from bikescore_bna import PIPELINE, InputProvider, StageSpec, build_config  # noqa: F401
 
     assert isinstance(PIPELINE, list)
 
@@ -88,7 +88,7 @@ def test_core_never_imports_app() -> None:
         hits = [
             name
             for name in _imports(path)
-            if name == "bikescore_app" or name.startswith("bikescore_app.")
+            if name == "bikescore" or name.startswith("bikescore.")
         ]
         if hits:
             violations[str(path)] = hits

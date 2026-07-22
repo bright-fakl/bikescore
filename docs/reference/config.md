@@ -2,12 +2,12 @@
 
 The scoring **config type** (`BNAConfig`, the sub-configs, and the per-stage hash
 slice) lives in the core `bikescore` library — see the core docs for the field
-reference. This page covers the *workspace* half that `bikescore-app` adds on top:
+reference. This page covers the *workspace* half that `bikescore` adds on top:
 how a city's on-disk configuration is layered into an effective `BNAConfig`, how each
 resolved value's **provenance** is tracked, and how a city is frozen to a scenario.
 
-All of this lives in `bikescore_app.bna.config_resolver` and
-`bikescore_app.bna.city_config`.
+All of this lives in `bikescore.bna.config_resolver` and
+`bikescore.bna.city_config`.
 
 ## The layers
 
@@ -52,13 +52,13 @@ Two scenario *kinds* load differently:
 
 Scenario *names* resolve against the workspace: a user scenario at
 `project_root/scenarios/{name}.yaml` shadows a bundled one of the same name. Bundled
-scenarios come from the core package (`bikescore.scenarios`). See
+scenarios come from the core package (`bikescore_bna.scenarios`). See
 [Service & API](api.md#scenario-management) for the management functions.
 
 ## Resolving a config
 
 ```python
-from bikescore_app.bna.config_resolver import resolve_config
+from bikescore.bna.config_resolver import resolve_config
 
 config, provenance = resolve_config(
     city_dir,

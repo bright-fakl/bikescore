@@ -348,7 +348,7 @@ export interface RuleCatalog {
   list_ops: string[]
 }
 
-// Canonical decision model (mirrors bikescore.decision.model)
+// Canonical decision model (mirrors bikescore_bna.decision.model)
 export interface DecisionClause {
   field: string
   op: string
@@ -374,7 +374,7 @@ export interface DecisionDoc {
   passes: DecisionPass[]
 }
 
-// Terse authored decision (Phase 35m — mirrors bikescore.decision.loader.decision_to_terse).
+// Terse authored decision (Phase 35m — mirrors bikescore_bna.decision.loader.decision_to_terse).
 // A `when` is field→matcher (scalar ⇒ eq, list ⇒ in, `$set` ⇒ in a named set,
 // `$var:x` ⇒ eq a config var, `{op: val}` ⇒ explicit op, unary word ⇒ present/…).
 // A `set` value is a scalar or a typed object ({$lookup,map,default}, {$var}, {$apply,…}).

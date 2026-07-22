@@ -1,6 +1,6 @@
 # Web backend
 
-The backend is a FastAPI app assembled by `bikescore_app.bna.web.app.create_app(project_root,
+The backend is a FastAPI app assembled by `bikescore.bna.web.app.create_app(project_root,
 reference_root)`. It mounts the route modules under `/api`, registers an exception handler
 that maps `AnalysisUnavailable` → HTTP 503, and — if the built frontend is present — adds an
 asset route plus a SPA catch-all.

@@ -1,8 +1,8 @@
-# bikescore-app
+# bikescore
 
-**Orchestration for [`bikescore`](../bikescore) — workspace, content-addressed runs, and the web UI.**
+**Orchestration for [`bikescore-bna`](../bikescore-bna) — workspace, content-addressed runs, and the web UI.**
 
-`bikescore` is a stateless, single-city scoring library: files in, scores out. `bikescore-app`
+`bikescore` is a stateless, single-city scoring library: files in, scores out. `bikescore`
 wraps it in a system of record so you can manage many cities, cache and reuse stage outputs,
 version datasets and scenarios, compare runs, and drive the whole thing from a web UI or the
 full CLI.
@@ -21,16 +21,16 @@ full CLI.
 ## Architecture
 
 ```
-bikescore-app
-├── bikescore_app/engine/   domain-free substrate: run store, DAG, hashing, planner,
+bikescore
+├── bikescore/engine/   domain-free substrate: run store, DAG, hashing, planner,
 │                           run/results serving — knows only StageSpec + an opaque config
 │                           + the injected Algorithm plugin record (never names BNAConfig)
-└── bikescore_app/bna/      the BNA shell: registers `bikescore` as plugin #1, plus the
+└── bikescore/bna/      the BNA shell: registers `bikescore` as plugin #1, plus the
                             acquire provider, scenario management, config workspace, and the
                             rule/config/catalog editor backends
 ```
 
-The dependency direction is strict and one-way: **`bikescore_app` imports `bikescore`; the core
+The dependency direction is strict and one-way: **`bikescore` imports `bikescore`; the core
 never imports the app.** Inside the app, **`engine` never imports `bna`** — the engine is a
 generic "cached DAG-of-file-stages runner" with BNA as plugin #1, which keeps a future
 `bikescore-runner` extraction a move rather than a refactor. Both boundaries are CI-guarded.
@@ -38,7 +38,7 @@ generic "cached DAG-of-file-stages runner" with BNA as plugin #1, which keeps a 
 ## Install (dev)
 
 ```
-uv sync                 # pulls the editable `bikescore` core from ../bikescore
+uv sync                 # pulls the editable `bikescore-bna` core from ../bikescore-bna
 uv run pytest
 ```
 

@@ -7,7 +7,7 @@ what an *orchestration* layer is for: a system of record. Every run is planned, 
 persisted, and — where the inputs and config are unchanged — **reused** instead of
 recomputed.
 
-The engine that does this (`bikescore_app.engine.PipelineEngine`) is **domain-free**. It
+The engine that does this (`bikescore.engine.PipelineEngine`) is **domain-free**. It
 knows nothing about bikes, OSM, or scoring; it orchestrates a *cached DAG of
 file-producing stages*. Everything BNA-specific reaches it through one injected
 [plugin record](../reference/api.md) — the `Algorithm`
@@ -18,9 +18,9 @@ file-producing stages*. Everything BNA-specific reaches it through one injected
 ```python
 from pathlib import Path
 
-from bikescore import build_config, discover_inputs
-from bikescore_app.bna import BIKESCORE
-from bikescore_app.engine import PipelineEngine
+from bikescore_bna import build_config, discover_inputs
+from bikescore.bna import BIKESCORE
+from bikescore.engine import PipelineEngine
 
 engine = PipelineEngine(Path("workspace/aspen-colorado"), BIKESCORE)
 result = engine.run(

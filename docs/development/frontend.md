@@ -1,7 +1,7 @@
 # Frontend
 
 The web UI is a React + TypeScript app built with Vite. Its source lives in `webui/`; the
-build output is committed into the package at `src/bikescore_app/bna/web/static/` so the app
+build output is committed into the package at `src/bikescore/bna/web/static/` so the app
 serves the UI with no Node.js at runtime.
 
 ## Layout

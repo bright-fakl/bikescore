@@ -1,6 +1,6 @@
-# bikescore-app
+# bikescore
 
-**bikescore-app** is the orchestration layer around the
+**bikescore** is the orchestration layer around the
 [`bikescore`](https://github.com/bright-fakl/bikescore) scoring core. Where the core scores
 *one city, once, from files in memory*, the app manages **many cities over time**: a
 workspace on disk, a content-addressed run store, dataset versioning, a REST API, a built
@@ -12,19 +12,19 @@ serving the results* lives here. The app depends on the core, never the reverse.
 
 ## What it adds over the core
 
-| Concern | Core (`bikescore`) | App (`bikescore-app`) |
+| Concern | Core (`bikescore`) | App (`bikescore`) |
 |---|---|---|
 | Compute one city | `score_city(inputs, config)` | drives it through the run store |
 | Config | `build_config(scenario)` | workspace layering + scenario management + provenance |
 | Repeat runs | — | content-addressed cache: unchanged stages are reused |
 | Many cities | — | a project workspace, one `metadata.db` per city |
 | Datasets | file paths | versioned `Dataset`/`DataFile` records, acquire provider |
-| Interfaces | minimal `bikescore-score` CLI | the 13-group `bikescore` CLI + FastAPI + React UI |
+| Interfaces | minimal `bikescore-bna` CLI | the 13-group `bikescore` CLI + FastAPI + React UI |
 
 ## Architecture at a glance
 
 ```
-bikescore-app/
+bikescore/
   engine/   ← domain-free substrate: run store, DAG, hashing, planner (knows only StageSpec)
   bna/      ← the BNA plugin's app-side: services, scenario mgmt, config workspace, web, CLI
 ```

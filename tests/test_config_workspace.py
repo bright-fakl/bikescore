@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from bikescore_app.bna.city_config import CityConfig, save_city_config
-from bikescore_app.bna.config_resolver import (
+from bikescore.bna.city_config import CityConfig, save_city_config
+from bikescore.bna.config_resolver import (
     effective_stage_params,
     resolve_config,
     serialize_complete_config,
@@ -77,7 +77,7 @@ def test_effective_stage_params_covers_requested_stages(tmp_path: Path) -> None:
 
 
 def test_serialize_complete_config_is_reexported_from_core(tmp_path: Path) -> None:
-    from bikescore.config import BNAConfig
+    from bikescore_bna.config import BNAConfig
 
     body = serialize_complete_config(BNAConfig.with_defaults())
     assert "config" in body and "rule_sets" in body

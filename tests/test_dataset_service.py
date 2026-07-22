@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from bikescore_app.bna.services.dataset_service import (
+from bikescore.bna.services.dataset_service import (
     DatasetNotFoundError,
     DatasetService,
 )

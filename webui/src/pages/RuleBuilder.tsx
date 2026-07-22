@@ -16,7 +16,7 @@ const NUMERIC_OPS = new Set(['lt', 'le', 'gt', 'ge'])
 const UNARY_OPS = new Set(['present', 'absent', 'is_null'])
 const LIST_OPS = new Set(['in', 'not_in'])
 
-// The closed DSL op set (bikescore.decision.ops.OPS). Used as the catalog for the
+// The closed DSL op set (bikescore_bna.decision.ops.OPS). Used as the catalog for the
 // controlled "decision" mode (a way-attribute's `compute`), which has no ruleset
 // endpoint to source a typed field catalog from — fields are free-form OSM tags.
 const FREEFORM_OPS = ['eq', 'ne', 'in', 'not_in', 'present', 'absent', 'is_null', 'lt', 'le', 'gt', 'ge']

@@ -1,6 +1,6 @@
 # Phase log
 
-`bikescore-app` was built as the **B-series** of bna-core Phase 38 (the scoring
+`bikescore` was built as the **B-series** of bna-core Phase 38 (the scoring
 library / orchestration split). Each sub-phase is a gated, one-agent brief; the briefs live
 in the bna-core repo under `phases/38*`.
 

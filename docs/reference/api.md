@@ -1,6 +1,6 @@
 # Service & web-backend API
 
-`bikescore-app` exposes a **service layer** under `bikescore_app.bna.services` — thin,
+`bikescore` exposes a **service layer** under `bikescore.bna.services` — thin,
 stateless facades over one city's `metadata.db` (the run store + dataset store) and the
 `engine` substrate, re-pointed onto the core `bikescore` algorithm via the plugin
 record. The web-backend HTTP API (Phase 38k) wraps these same services.
@@ -16,7 +16,7 @@ resolves the active dataset to `{role: path}`, drives the engine, and records th
 `run_datasets` link.
 
 ```python
-from bikescore_app.bna.services import RunService
+from bikescore.bna.services import RunService
 
 svc = RunService(city_dir)                 # uses the active algorithm (bikescore)
 result = svc.run(                          # acquire the dataset first (below)
@@ -42,7 +42,7 @@ Query / lifecycle methods: `list_runs`, `get_run`, `get_run_stages`, `compare_ru
 SQLite `DataFile` / `Dataset` registration that core deliberately omits:
 
 ```python
-from bikescore_app.bna.services import AcquireService
+from bikescore.bna.services import AcquireService
 
 dataset = AcquireService(city_dir).acquire(
     base_dataset=None,     # None → continue from the most recent dataset, else fresh
@@ -81,7 +81,7 @@ comparators — see [Validation](../development/validation.md).
 
 ## Scenario management
 
-`bikescore_app.bna.scenarios` manages *user* scenarios in a workspace (bundled scenarios
+`bikescore.bna.scenarios` manages *user* scenarios in a workspace (bundled scenarios
 are read-only, from the core package):
 
 | Function | Purpose |

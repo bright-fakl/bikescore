@@ -1,6 +1,6 @@
-site_name: bikescore-app
-site_description: Orchestration for bikescore — workspace, content-addressed runs, dataset versioning, web UI, and the full CLI
-repo_url: https://github.com/bright-fakl/bikescore-app
+site_name: bikescore
+site_description: Orchestration for bikescore-bna — workspace, content-addressed runs, dataset versioning, web UI, and the full CLI
+repo_url: https://github.com/bright-fakl/bikescore
 docs_dir: docs
 
 theme:

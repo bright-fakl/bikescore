@@ -14,13 +14,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from bikescore import PIPELINE, InputProvider, build_config
-from bikescore.config import config_slice_for_stage
+from bikescore_bna import PIPELINE, InputProvider, build_config
+from bikescore_bna.config import config_slice_for_stage
 
-from bikescore_app.bna import BIKESCORE, active_algorithm
-from bikescore_app.engine import Algorithm
+from bikescore.bna import BIKESCORE, active_algorithm
+from bikescore.engine import Algorithm
 
-_ENGINE = Path(__file__).resolve().parent.parent / "src" / "bikescore_app" / "engine"
+_ENGINE = Path(__file__).resolve().parent.parent / "src" / "bikescore" / "engine"
 
 
 def test_engine_does_not_name_bnaconfig() -> None:
@@ -31,7 +31,7 @@ def test_engine_does_not_name_bnaconfig() -> None:
         if "__pycache__" not in p.parts and "BNAConfig" in p.read_text()
     ]
     assert not offenders, (
-        "bikescore_app.engine must stay domain-free — 'BNAConfig' found in: " f"{offenders}"
+        "bikescore.engine must stay domain-free — 'BNAConfig' found in: " f"{offenders}"
     )
 
 

@@ -24,18 +24,18 @@ import time
 from pathlib import Path
 
 import pytest
-from bikescore import discover_inputs
+from bikescore_bna import discover_inputs
 from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 
-from bikescore_app.bna.city_config import CityConfig, save_city_config, set_active_dataset
-from bikescore_app.bna.services import AcquireService, ValidationService
-from bikescore_app.bna.web.app import create_app
+from bikescore.bna.city_config import CityConfig, save_city_config, set_active_dataset
+from bikescore.bna.services import AcquireService, ValidationService
+from bikescore.bna.web.app import create_app
 
 _DEFAULT_DATASETS = Path(
     "/home/fabian/Projects/RideScore/BNA/bna-core-projects/aspen-colorado/datasets"
 )
-_DEFAULT_ORACLE = Path("/home/fabian/Projects/RideScore/BNA/bikescore/tests/oracle/aspen")
+_DEFAULT_ORACLE = Path("/home/fabian/Projects/RideScore/BNA/bikescore-bna/tests/oracle/aspen")
 _CITY_TOML = (
     "[city]\n"
     "name = 'Aspen'\n"
@@ -112,7 +112,7 @@ def cli_run(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path, str]:
 
     env = dict(os.environ, BIKESCORE_PROJECT_ROOT=str(root))
     result = CliRunner(env=env).invoke(
-        __import__("bikescore_app.bna.cli", fromlist=["app"]).app,
+        __import__("bikescore.bna.cli", fromlist=["app"]).app,
         ["run", "new", "--city", "aspen-colorado", "--to", "neighborhood"],
         catch_exceptions=False,
     )
@@ -153,10 +153,10 @@ def test_web_map_layer_on_cli_run(cli_run: tuple[Path, Path, str]) -> None:
 
 def test_export_bundle_from_cli_run(cli_run: tuple[Path, Path, str], tmp_path: Path) -> None:
     """The app export orchestration writes a BNA bundle off the stored run."""
-    import bikescore.stages  # noqa: F401 — register export targets
-    from bikescore.export import _write_target
+    import bikescore_bna.stages  # noqa: F401 — register export targets
+    from bikescore_bna.export import _write_target
 
-    from bikescore_app.bna.export_context import _EXPORT_TARGETS, build_export_context
+    from bikescore.bna.export_context import _EXPORT_TARGETS, build_export_context
 
     _root, city, run_id = cli_run
     ctx = build_export_context(city, run_id)

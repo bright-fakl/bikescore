@@ -15,15 +15,15 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from bikescore import StageSpec
+from bikescore_bna import StageSpec
 
-from bikescore_app.engine import (
+from bikescore.engine import (
     NoStagesComputeError,
     PipelineEngine,
     RunResult,
 )
-from bikescore_app.engine.db import get_connection
-from bikescore_app.engine.plugin import Algorithm
+from bikescore.engine.db import get_connection
+from bikescore.engine.plugin import Algorithm
 
 # ── A synthetic three-stage algorithm ────────────────────────────────────────────
 

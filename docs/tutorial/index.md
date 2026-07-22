@@ -1,6 +1,6 @@
 # Tutorials
 
-Hands-on guides for driving `bikescore-app`.
+Hands-on guides for driving `bikescore`.
 
 - **[Web UI walkthrough](web-ui-walkthrough.md)** — acquire data, launch a run, watch it
   complete, and read the results/map — all from the browser.

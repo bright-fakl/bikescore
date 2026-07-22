@@ -1,7 +1,7 @@
 [project]
-name = "bikescore-app"
+name = "bikescore"
 version = "0.1.0"
-description = "Orchestration for bikescore — multi-city workspace, content-addressed runs, dataset versioning, web UI, and the full CLI"
+description = "Orchestration for bikescore-bna — multi-city workspace, content-addressed runs, dataset versioning, web UI, and the full CLI"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -18,11 +18,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: GIS",
     "Typing :: Typed",
 ]
-# The scoring algorithm is the `bikescore` core library; this package adds only the
+# The scoring algorithm is the `bikescore-bna` core library; this package adds only the
 # orchestration substrate (run store, DAG, hashing, web, CLI). Run-store persistence
 # uses stdlib `sqlite3` — no ORM/DB-driver dependency.
 dependencies = [
-    "bikescore",
+    "bikescore-bna",
     # Web layer (Phase 38k)
     "fastapi>=0.110",
     "uvicorn>=0.29",
@@ -43,27 +43,27 @@ docs = [
     "mkdocs-material>=9.5",
 ]
 
-# During development `bikescore` is consumed as an editable path checkout; releases
+# During development `bikescore-bna` is consumed as an editable path checkout; releases
 # pin a published version instead (index §2 / B1).
 [tool.uv.sources]
-bikescore = { path = "../bikescore", editable = true }
+bikescore-bna = { path = "../bikescore-bna", editable = true }
 
 # The full 13-group orchestration CLI (index §2 / §4-B5). The core library ships its
-# own minimal ``bikescore-score`` single-city CLI; this is the workspace/run/web shell.
+# own minimal ``bikescore-bna`` single-city CLI; this is the workspace/run/web shell.
 [project.scripts]
-bikescore = "bikescore_app.bna.cli:main"
+bikescore = "bikescore.bna.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/bright-fakl/bikescore-app"
-Documentation = "https://bright-fakl.github.io/bikescore-app"
-Repository = "https://github.com/bright-fakl/bikescore-app"
+Homepage = "https://github.com/bright-fakl/bikescore"
+Documentation = "https://bright-fakl.github.io/bikescore"
+Repository = "https://github.com/bright-fakl/bikescore"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/bikescore_app"]
+packages = ["src/bikescore"]
 
 # ── Ruff ─────────────────────────────────────────────────────────────────────
 [tool.ruff]
@@ -85,8 +85,8 @@ convention = "google"
 # commands); their signatures are declared by the framework, so full annotations
 # (ANN) add noise rather than safety. Type-checked surfaces (engine/, services/,
 # config, hashing) keep ANN enforced.
-"src/bikescore_app/bna/web/**" = ["ANN"]
-"src/bikescore_app/bna/cli/**" = ["ANN"]
+"src/bikescore/bna/web/**" = ["ANN"]
+"src/bikescore/bna/cli/**" = ["ANN"]
 "tests/**" = ["ANN"]
 
 # ── Pyright ───────────────────────────────────────────────────────────────────

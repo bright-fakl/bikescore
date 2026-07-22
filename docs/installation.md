@@ -1,6 +1,6 @@
 # Installation
 
-`bikescore-app` requires Python 3.11+ and the `bikescore` core library.
+`bikescore` requires Python 3.11+ and the `bikescore-bna` core library.
 
 ## From source (development)
 
@@ -9,11 +9,11 @@ The app consumes the core as an editable path checkout (a sibling directory):
 ```
 BNA/
   bikescore/       ← the scoring core
-  bikescore-app/   ← this repo
+  bikescore/   ← this repo
 ```
 
 ```bash
-cd bikescore-app
+cd bikescore
 uv sync            # installs bikescore (editable) + fastapi/uvicorn + dev tools
 ```
 

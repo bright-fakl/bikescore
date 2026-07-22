@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
-from bikescore_app.bna.cli import app
+from bikescore.bna.cli import app
 
 runner = CliRunner()
 

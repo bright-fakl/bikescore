@@ -3,7 +3,7 @@
 This page sketches the internal Python surfaces the app is built from. For the *public*
 service/web API, see [Service & web API](../reference/api.md).
 
-## The engine substrate (`bikescore_app.engine`)
+## The engine substrate (`bikescore.engine`)
 
 - **`Algorithm`** (`plugin.py`) — the domain-free plugin record:
   `{pipeline, build_config, slice_config, input_provider}`. The engine consumes only this and
@@ -17,7 +17,7 @@ service/web API, see [Service & web API](../reference/api.md).
 - **hashing / planner** — content-address a stage from its config slice + `STAGE_VERSION` +
   input hashes; plan `compute` vs `reuse` over a run window.
 
-## The BNA shell (`bikescore_app.bna`)
+## The BNA shell (`bikescore.bna`)
 
 - **Services** — `RunService` (the run-prep chokepoint: resolve config → validate → resolve
   dataset → drive engine → record `run_datasets`), plus `Stage`, `Dataset`, `Acquire`,

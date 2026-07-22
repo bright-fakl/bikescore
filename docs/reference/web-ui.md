@@ -30,7 +30,7 @@ uv run bikescore api              # API only (for a separately-served or dev fro
 The config/rule/catalog editors are BNA-schema-aware and live in the app, but they **read
 invariants from the server, which reads them from core** — they never re-declare a
 core-owned set. For example, which intersection attributes the stress model *mandates* is
-owned by `bikescore.intersection_attributes.STRESS_REQUIRED_ATTRIBUTES`; the backend
+owned by `bikescore_bna.intersection_attributes.STRESS_REQUIRED_ATTRIBUTES`; the backend
 publishes it per-attribute as a `required` flag and the editor honours that flag. This kills
 the silent-drift class of bug (index §8.2).
 

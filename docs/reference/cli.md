@@ -1,7 +1,7 @@
 # CLI
 
 The `bikescore` command is the full orchestration CLI. (The core library ships a separate,
-minimal `bikescore-score` single-city CLI.) Run `bikescore --help` for the grouped command
+minimal `bikescore-bna` single-city CLI.) Run `bikescore --help` for the grouped command
 list; every group takes `--city <slug>` or infers the city from a `city.toml` in the current
 directory or a parent.
 

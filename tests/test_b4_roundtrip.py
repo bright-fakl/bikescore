@@ -11,7 +11,7 @@ adds on top of the engine:
    resolves the active dataset to ``{role: path}``, drives the engine, and records the
    ``run_datasets`` link.
 3. ``ValidationService.validate_run`` resolves the stored run's stage dirs and delegates
-   to core ``bikescore.parity`` — the *same* comparators the core test harness uses.
+   to core ``bikescore_bna.parity`` — the *same* comparators the core test harness uses.
 
 The Aspen inputs + oracle live outside this repo (frozen bna-core workspace; gitignored
 core oracle), so the module ``skip``s when either is absent. Point at them with
@@ -25,15 +25,15 @@ import shutil
 from pathlib import Path
 
 import pytest
-from bikescore import discover_inputs
+from bikescore_bna import discover_inputs
 
-from bikescore_app.bna.city_config import CityConfig, save_city_config, set_active_dataset
-from bikescore_app.bna.services import AcquireService, RunService, ValidationService
+from bikescore.bna.city_config import CityConfig, save_city_config, set_active_dataset
+from bikescore.bna.services import AcquireService, RunService, ValidationService
 
 _DEFAULT_DATASETS = Path(
     "/home/fabian/Projects/RideScore/BNA/bna-core-projects/aspen-colorado/datasets"
 )
-_DEFAULT_ORACLE = Path("/home/fabian/Projects/RideScore/BNA/bikescore/tests/oracle/aspen")
+_DEFAULT_ORACLE = Path("/home/fabian/Projects/RideScore/BNA/bikescore-bna/tests/oracle/aspen")
 _CITY_TOML = (
     "[city]\n"
     "name = 'Aspen'\n"

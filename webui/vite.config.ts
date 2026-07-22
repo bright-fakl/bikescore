@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { copyFileSync } from 'fs'
 import { resolve } from 'path'
 
-const staticDir = resolve(__dirname, '../src/bikescore_app/bna/web/static')
+const staticDir = resolve(__dirname, '../src/bikescore/bna/web/static')
 
 function copyToStatic(): import('vite').Plugin {
   return {

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from bikescore_app.bna.city_config import CityConfig, load_city_config, save_city_config
-from bikescore_app.bna.scenarios import (
+from bikescore.bna.city_config import CityConfig, load_city_config, save_city_config
+from bikescore.bna.scenarios import (
     apply_scenario,
     delete_scenario,
     get_scenario,

@@ -3,9 +3,9 @@
 ## Repository
 
 ```
-bikescore-app/
+bikescore/
   pyproject.toml            ← deps (bikescore + fastapi/uvicorn), the `bikescore` CLI entry point
-  src/bikescore_app/
+  src/bikescore/
     engine/                 ← domain-free orchestration substrate (must NOT import bna/)
       plugin.py             ← Algorithm record (pipeline, build_config, slice_config, input_provider)
       dag.py                ← DAG over core's PIPELINE: stage_map, topological_order, ancestors/descendants

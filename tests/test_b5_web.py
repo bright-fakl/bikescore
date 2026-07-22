@@ -15,9 +15,9 @@ from pathlib import Path
 from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 
-from bikescore_app.bna.web.app import create_app
+from bikescore.bna.web.app import create_app
 
-_SRC = Path(__file__).resolve().parents[1] / "src" / "bikescore_app" / "bna"
+_SRC = Path(__file__).resolve().parents[1] / "src" / "bikescore" / "bna"
 _STATIC_JS = _SRC / "web" / "static" / "assets" / "index.js"
 _WEBUI_SRC = Path(__file__).resolve().parents[1] / "webui" / "src"
 
