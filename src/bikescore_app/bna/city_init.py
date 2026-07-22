@@ -7,7 +7,6 @@ from pathlib import Path
 from bikescore.city import CityIdentity, save_city
 
 from bikescore_app.bna.city_config import CityConfig, save_city_config
-from bikescore_app.bna.state_speeds import default_speeds_for_region
 from bikescore_app.engine.db import create_schema
 
 _SCHEMA_VERSION_MARKER = "1\n"
@@ -34,9 +33,10 @@ def scaffold_city(
 
     Also ensures <project_root>/.bikescore/schema_version exists.
 
-    bikescore.yaml is seeded to point at the bundled ``default`` scenario, an empty
-    dataset (set later via 'bikescore dataset set' / --dataset), and city/state
-    default speeds derived from the city's region (a locale fact, design-review §2.4).
+    bikescore.yaml is seeded to point at the bundled ``default`` scenario and an empty
+    dataset (set later via 'bikescore dataset set' / --dataset). City/state default
+    speeds are NOT seeded here — core resolves them from the city's FIPS at run time
+    (design-review §2.4).
 
     Returns the city directory path.
     Raises FileExistsError if slug directory already exists.
@@ -69,20 +69,12 @@ def scaffold_city(
     db_path = city_dir / ".bikescore" / "metadata.db"
     create_schema(db_path)
 
-    # Seed bikescore.yaml: foundation + locale speed defaults
-    city_default_speed, state_default_speed = default_speeds_for_region(region)
+    # Seed bikescore.yaml: point at the default scenario. Locale speed defaults are
+    # resolved from the city's FIPS by the core library at run time (bikescore.state_speeds),
+    # so the shell seeds no speed values here.
     save_city_config(
         city_dir,
-        CityConfig(
-            base="default",
-            dataset=None,
-            overrides={
-                "city": {
-                    "default_speed": city_default_speed,
-                    "state_default_speed": state_default_speed,
-                }
-            },
-        ),
+        CityConfig(base="default", dataset=None, overrides={}),
     )
 
     # Empty standard directories

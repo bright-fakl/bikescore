@@ -125,6 +125,15 @@ def resolve_config(
     _apply_layer(config, city_cfg.overrides, provenance, "city", project_root)
     _apply_set(config, run_set or {}, provenance)
 
+    # Fill city/state default speeds from the city's FIPS (core owns the tables + lookup;
+    # an explicit override/scenario value already set above wins). The shell only forwards
+    # the CityIdentity — it holds no speed data of its own.
+    if (city_dir / "city.toml").exists():
+        from bikescore.city import load_city
+        from bikescore.state_speeds import resolve_city_speed_defaults
+
+        resolve_city_speed_defaults(config, load_city(city_dir))
+
     dest_filter = city_cfg.destinations
     if dest_filter is not None and config.destinations is not None:
         _apply_destination_filter(config.destinations, dest_filter)
