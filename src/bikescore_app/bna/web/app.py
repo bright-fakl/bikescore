@@ -67,14 +67,6 @@ def create_app(
     app.state.project_root = project_root
     app.state.reference_root = reference_root
 
-    from bikescore_app.bna.decision_analysis import AnalysisUnavailable
-
-    @app.exception_handler(AnalysisUnavailable)
-    async def _analysis_unavailable_handler(_request, exc: AnalysisUnavailable):
-        from fastapi.responses import JSONResponse
-
-        return JSONResponse(status_code=503, content={"detail": str(exc)})
-
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],

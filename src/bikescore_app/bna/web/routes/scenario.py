@@ -383,7 +383,7 @@ async def get_scenario_config(name: str, request: Request) -> dict:
     layer = _scenario_layer(content)
     declared = {ns: layer[ns] for ns in _CONFIG_READ_DOMAINS if ns in layer}
     config = _scenario_effective_config(project_root, content, name)
-    from bikescore_app.bna.decision_analysis import null_variables, undeclared_variables
+    from bikescore.decision.analysis.variables import null_variables, undeclared_variables
     return {
         "declared": _jsonable(declared),
         "effective": _jsonable(_structured_config(config)),
@@ -466,7 +466,7 @@ async def get_city_config_structured(slug: str, request: Request) -> dict:
     cfg = load_city_config(city_dir)
     declared = {ns: cfg.overrides[ns] for ns in _CONFIG_READ_DOMAINS if ns in cfg.overrides}
     config, _ = resolve_config(city_dir)
-    from bikescore_app.bna.decision_analysis import orphan_overrides
+    from bikescore.decision.analysis.variables import orphan_overrides
     override_vars = list((cfg.overrides.get("variables") or {}).keys())
     return {
         "declared": _jsonable(declared),

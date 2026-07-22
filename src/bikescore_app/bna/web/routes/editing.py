@@ -178,9 +178,8 @@ async def rule_catalog(ruleset: str) -> dict:
 @router.post("/rules/{ruleset}/validate")
 async def validate_rule_decision(ruleset: str, body: DecisionBody) -> dict:
     """Statically validate a posted decision (catalog-aware) — 30e checks."""
+    from bikescore.decision.analysis import find_unreachable, validate_decision
     from bikescore.rules import catalog_for
-
-    from bikescore_app.bna.decision_analysis import find_unreachable, validate_decision
 
     if ruleset not in _RULESETS:
         raise HTTPException(status_code=404, detail=f"Unknown ruleset {ruleset!r}")
@@ -204,13 +203,12 @@ async def validate_rule_decision(ruleset: str, body: DecisionBody) -> dict:
 @router.post("/rules/{ruleset}/analyze")
 async def analyze_rule_decision(ruleset: str, body: DecisionBody) -> dict:
     """Unique decision contexts + shadowing/exhaustiveness over a posted decision."""
-    from bikescore.rules import catalog_for
-
-    from bikescore_app.bna.decision_analysis import (
+    from bikescore.decision.analysis import (
         check_exhaustive,
         find_unreachable,
         unique_contexts,
     )
+    from bikescore.rules import catalog_for
 
     if ruleset not in _RULESETS:
         raise HTTPException(status_code=404, detail=f"Unknown ruleset {ruleset!r}")

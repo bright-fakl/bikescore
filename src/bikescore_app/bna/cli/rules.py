@@ -135,8 +135,7 @@ def rules_validate(
     mismatches, enum-domain typos, duplicate ids, unresolved placeholders."""
     import yaml
     from bikescore.decision import load_decision
-
-    from bikescore_app.bna.decision_analysis import validate_decision
+    from bikescore.decision.analysis import validate_decision
 
     path = Path(target)
     if path.exists():
@@ -184,7 +183,7 @@ def rules_contexts(
 ) -> None:
     """Enumerate the exact, finite unique decision contexts the rules distinguish
     and the decision in each (continuous fields binned at their thresholds)."""
-    from bikescore_app.bna.decision_analysis import unique_contexts
+    from bikescore.decision.analysis import unique_contexts
 
     decision, _ = _get_ruleset(_resolve(city), ruleset_name)
     catalog = _catalog(ruleset_name)
@@ -223,7 +222,7 @@ def rules_shadow(
     json_out: bool = typer.Option(False, "--json", help="Output JSON."),
 ) -> None:
     """Report unreachable (shadowed) rules and non-exhaustive (missing-default) outputs."""
-    from bikescore_app.bna.decision_analysis import check_exhaustive, find_unreachable
+    from bikescore.decision.analysis import check_exhaustive, find_unreachable
 
     decision, _ = _get_ruleset(_resolve(city), ruleset_name)
     catalog = _catalog(ruleset_name)
@@ -259,8 +258,7 @@ def rules_coverage(
 ) -> None:
     """Tally winning rules over a dataset; flag never-fired authored rules."""
     import pandas as pd
-
-    from bikescore_app.bna.decision_analysis import coverage
+    from bikescore.decision.analysis import coverage
 
     decision, _ = _get_ruleset(_resolve(city), ruleset_name)
     catalog = _catalog(ruleset_name)
@@ -293,8 +291,7 @@ def rules_trace(
 ) -> None:
     """Trace one feature: each clause ✓/✗ and the winning rule per pass."""
     import pandas as pd
-
-    from bikescore_app.bna.decision_analysis import trace
+    from bikescore.decision.analysis import trace
 
     decision, _ = _get_ruleset(_resolve(city), ruleset_name)
     catalog = _catalog(ruleset_name)
@@ -343,8 +340,7 @@ def rules_simulate(
     """Diff the active ruleset against another version over the cell partition."""
     import yaml
     from bikescore.decision import load_decision
-
-    from bikescore_app.bna.decision_analysis import simulate
+    from bikescore.decision.analysis import simulate
 
     city_dir = _resolve(city)
     before, _ = _get_ruleset(city_dir, ruleset_name)
