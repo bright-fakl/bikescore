@@ -20,8 +20,10 @@ from pathlib import Path
 
 import pytest
 from bikescore_bna import ScoreResult, discover_inputs
+from bikescore_bna.city import CityIdentity
 from bikescore_bna.deviations import KNOWN_DEVIATIONS
 from bikescore_bna.parity import STAGE_FILES, _discover_dest_cases, compare_stage
+from bikescore_bna.state_speeds import resolve_city_speed_defaults
 
 from bikescore.bna import BIKESCORE
 from bikescore.engine import PipelineEngine
@@ -80,6 +82,17 @@ def engine_result(tmp_path_factory: pytest.TempPathFactory) -> ScoreResult:
     workspace = tmp_path_factory.mktemp("aspen-ws")
     engine = PipelineEngine(workspace, BIKESCORE)
     config = BIKESCORE.build_config("default")
+    # Mirror the real shell: both score_city (core CLI) and the app RunService resolve
+    # FIPS-derived locale speed defaults onto the config before running (design 6545138 —
+    # "core owns speed defaults; shell forwards CityIdentity only"). The raw engine does
+    # not, so the fixture must, or Aspen's residential default (20) never lands.
+    resolve_city_speed_defaults(
+        config,
+        CityIdentity(
+            name="Aspen", slug="aspen-colorado", region="Colorado",
+            country="united states", fips_code="0803620",
+        ),
+    )
     result = engine.run(
         config, inputs, city_slug="aspen-colorado", to_stage="neighborhood"
     )
