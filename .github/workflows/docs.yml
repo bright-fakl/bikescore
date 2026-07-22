@@ -19,17 +19,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Run steps from the app subdir; the core is a sibling subdir (see below).
+    defaults:
+      run:
+        working-directory: bikescore
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: bikescore
 
       # The app depends on the `bikescore-bna` core via a sibling path checkout
-      # (see [tool.uv.sources] in pyproject.toml). Fetch it next to this repo so
-      # `uv sync` can resolve the editable dependency before building docs.
+      # (see [tool.uv.sources] in pyproject.toml). actions/checkout cannot write
+      # outside $GITHUB_WORKSPACE, so both repos land in sibling subdirs of the
+      # workspace, making `../bikescore-bna` resolve for `uv run`.
       - name: Check out bikescore-bna core (sibling path dependency)
         uses: actions/checkout@v4
         with:
           repository: bright-fakl/bikescore-bna
-          path: ../bikescore-bna
+          path: bikescore-bna
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
@@ -39,9 +46,11 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      # path is relative to $GITHUB_WORKSPACE (not working-directory); mkdocs
+      # built the site under the app subdir.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: bikescore/site
 
   deploy:
     needs: build
