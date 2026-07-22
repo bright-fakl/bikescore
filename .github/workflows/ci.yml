@@ -45,6 +45,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Same sibling path dependency as the test job: `uv run` must resolve the
+      # editable `bikescore-bna` core (../bikescore-bna) before it can build docs.
+      - name: Check out bikescore-bna core (sibling path dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: bright-fakl/bikescore-bna
+          path: ../bikescore-bna
+
       - name: Install uv
         uses: astral-sh/setup-uv@v5
       - name: Build docs
