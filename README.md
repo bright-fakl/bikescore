@@ -1,6 +1,6 @@
 # bikescore
 
-**Orchestration for [`bikescore-bna`](../bikescore-bna) — workspace, content-addressed runs, and the web UI.**
+**Orchestration for [`bikescore-bna`](https://github.com/bright-fakl/bikescore-bna) — workspace, content-addressed runs, and the web UI.**
 
 `bikescore` is a stateless, single-city scoring library: files in, scores out. `bikescore`
 wraps it in a system of record so you can manage many cities, cache and reuse stage outputs,
